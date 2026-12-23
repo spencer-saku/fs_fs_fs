@@ -24,4 +24,8 @@ The speech models are downloaded from Hugging Face the first time you use them. 
 
 - **Deep focus synth** and **Pink spaceship noise** were made for fs_fs_fs.
 - **Rain on a window** is adapted from the "rain on window" sound in [Moodist](https://github.com/remvze/moodist), which lists its sounds as CC0 or Pixabay Content License.
-- **Train tracks**, **Stone in Focus**, **Subwoofer Lullaby** and **Interstellar** were supplied by Spencer.
+- **Stone in Focus**, **Subwoofer Lullaby** and **Interstellar** are from their respective holders. Thank you to Aphex Twin, C418, and Hans Zimmer for help finding flow state.
+
+## Spawn
+
+The entire point of this project is to make working on [Spawn](https://spawn.co) an even more immersive experience, which is standing on the shoulder of giants. Thank you to the wonderful Spawn team for everything they have made & provided. It is sincerely the greatest thing on the web.
