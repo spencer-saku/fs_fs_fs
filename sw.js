@@ -30,8 +30,8 @@ async function ensureVoice() {
 
 // ---------- Settings, plus what the voice page needs to know right now ----------
 // Once, after an update: what you never picked yourself follows the new defaults.
-//   1 (1.8.2)  "film this" is now "shoot this". The menu saves every phrase together, so the old default may be in your settings.
-//   2 (1.9)    the speech model is now Parakeet Unified, but one you've already downloaded stays in use until you switch.
+//   1  "film this" is now "shoot this". The menu saves every phrase together, so the old default may be in your settings.
+//   2  the speech model is now Parakeet Unified, but one you've already downloaded stays in use until you switch.
 chrome.storage.local.get(['settings', 'sttModels', 'upgraded']).then(async ({ settings, sttModels = {}, upgraded = 0 }) => {
   if (upgraded >= 2) return;
   const s = structuredClone(settings || {}), have = ['parakeet', 'moonshine'].find(e => sttModels[e]), engine = s.dictation?.engine;

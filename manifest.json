@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "fs_fs_fs",
-  "version": "1.9.0",
+  "version": "1.0.0",
   "description": "Flow state, for Spawn, from Spencer: hear Savi, talk to her, show her things, and play focus music. All on your device.",
   "permissions": [
     "offscreen",
