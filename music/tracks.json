@@ -1,0 +1,61 @@
+{
+  "note": "Bundled focus music. loopSamples is the exact loop length at 48 kHz: loop with Web Audio (loopEnd = loopSamples / 48000) so there is no gap. gainDb levels each track to the same loudness.",
+  "tracks": [
+    {
+      "id": "rain",
+      "title": "Rain on a window",
+      "file": "music/rain-on-a-window.ogg",
+      "loop": true,
+      "loopSamples": 8640000,
+      "gainDb": 0
+    },
+    {
+      "id": "train",
+      "title": "Train tracks",
+      "file": "music/train-tracks.ogg",
+      "loop": true,
+      "loopSamples": 1480799,
+      "gainDb": 1.2
+    },
+    {
+      "id": "synth",
+      "title": "Deep focus synth",
+      "file": "music/deep-focus-synth.ogg",
+      "loop": true,
+      "loopSamples": 6144000,
+      "gainDb": 0
+    },
+    {
+      "id": "pink",
+      "title": "Pink spaceship noise",
+      "file": "music/pink-spaceship-noise.ogg",
+      "loop": true,
+      "loopSamples": 8640000,
+      "gainDb": 0
+    },
+    {
+      "id": "stone",
+      "title": "Stone in Focus",
+      "file": "music/stone-in-focus.mp3",
+      "loop": false,
+      "gainDb": -6.5,
+      "dur": 614.59
+    },
+    {
+      "id": "subwoofer",
+      "title": "Subwoofer Lullaby",
+      "file": "music/subwoofer-lullaby.mp3",
+      "loop": false,
+      "gainDb": 5.5,
+      "dur": 208.7
+    },
+    {
+      "id": "interstellar",
+      "title": "Interstellar",
+      "file": "music/interstellar.mp3",
+      "loop": false,
+      "gainDb": 0,
+      "dur": 775.34
+    }
+  ]
+}

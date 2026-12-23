@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fs_fs_fs</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body id="menu">
+  <header>
+    <img class="face" src="icons/icon128.png" alt="">
+    <div>
+      <h1 title="flow state, for spawn, from spencer">fs_fs_fs</h1>
+      <p class="sub">Local TTS and STT</p>
+    </div>
+    <span class="ver" id="ver"></span>
+  </header>
+
+  <div class="game" id="game" data-state="none">
+    <button class="game-now" id="gameNow" title="Go to this game's tab">
+      <i class="game-dot" aria-hidden="true"></i>
+      <span class="game-text"><b id="gameName">No Spawn game</b><small id="gameSub">open one to start</small></span>
+    </button>
+    <div class="seg two mini" id="spawnMode" role="radiogroup" aria-label="Which Spawn game to use">
+      <button data-v="single" role="radio" title="Stay in one game until you switch">Single</button>
+      <button data-v="multi" role="radio" title="Follow whichever Spawn tab you used last">Multi</button>
+    </div>
+    <button class="hook" id="hook" hidden></button>
+  </div>
+
+  <div class="live" id="live" hidden><i class="live-dot" aria-hidden="true"></i><span id="liveText"></span><button id="liveStop" class="btn">Stop</button></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tabSettings" aria-selected="true" aria-controls="settingsTab">Settings</button>
+    <button role="tab" id="tabTranscripts" aria-selected="false" aria-controls="transcriptsTab">Transcripts <span id="txCount"></span></button>
+    <button role="tab" id="tabMomentos" aria-selected="false" aria-controls="momentosTab">Momentos <span id="moCount"></span></button>
+  </nav>
+
+  <main id="settingsTab" role="tabpanel" aria-labelledby="tabSettings">
+  <section aria-labelledby="h-enable">
+    <h2><button class="sect" id="h-enable" aria-expanded="true" aria-controls="sec-enable"><span>Enable on</span><span class="sum" id="sum-enable"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button></h2>
+    <div class="sect-body" id="sec-enable">
+    <div class="seg two" id="enableOn" role="radiogroup" aria-label="Enable on">
+      <button data-v="spawn" role="radio">Spawn only</button>
+      <button data-v="everywhere" role="radio">Everywhere</button>
+    </div>
+    <div class="row" id="allSitesRow" hidden>
+      <span>Push-to-talk on other sites</span>
+      <button id="allSites" class="btn">Allow</button>
+    </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-voice">
+    <h2><button class="sect" id="h-voice" aria-expanded="true" aria-controls="sec-voice"><span>Savi's voice</span><span class="sum" id="sum-voice"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button></h2>
+    <div class="sect-body" id="sec-voice">
+    <label class="check"><input type="checkbox" id="speak"><span>Read aloud</span></label>
+    <div class="voice-set">
+    <div class="row">
+      <select id="voice" aria-label="Savi's voice"></select>
+      <button id="preview" class="btn" title="Hear this voice">▶ Preview</button>
+    </div>
+    <div class="dl" id="voiceDl" hidden role="progressbar" aria-label="Downloading the Phonon voice" aria-valuemin="0" aria-valuemax="100">
+      <canvas class="line" aria-hidden="true"></canvas>
+      <div class="dl-text"><span class="dl-label"></span><span class="dl-num"></span></div>
+    </div>
+    <p class="hint" id="voiceVibe"></p>
+    <div id="mine" class="mine" aria-label="Your voice files"></div>
+    <button id="add" class="btn ghost wide">+ Add voice files (.safetensors)</button>
+    <a class="make" href="https://studio.gradium.ai/" target="_blank" rel="noopener">create your own for free in gradium ↗</a>
+    <p class="status" id="voiceStatus" role="status"></p>
+    </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-dict">
+    <h2><button class="sect" id="h-dict" aria-expanded="true" aria-controls="sec-dict"><span>Talk to Savi</span><span class="sum" id="sum-dict"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button></h2>
+    <div class="sect-body" id="sec-dict">
+    <div class="seg" id="mode" role="radiogroup" aria-label="Dictation mode">
+      <button data-v="off" role="radio">Off</button>
+      <button data-v="ptt" role="radio">Push-to-talk</button>
+      <button data-v="handsfree" role="radio">Hands-free</button>
+    </div>
+
+    <div class="row mic" id="micRow">
+      <span id="micState">Microphone</span>
+      <button id="allowMic" class="btn">Allow microphone</button>
+    </div>
+
+    <div class="row only-ptt">
+      <span>Hold to talk</span>
+      <button id="pttKey" class="btn key" title="Click, then press a key or mouse button"></button>
+    </div>
+
+    <div class="folds only-on">
+      <button class="fold" id="f-mic" aria-expanded="false" aria-controls="b-mic"><span>Microphone</span><span class="sum" id="s-mic"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button>
+      <div class="fold-body" id="b-mic" role="group" aria-labelledby="f-mic" hidden>
+        <select id="micPick" aria-label="Microphone"></select>
+        <div class="row"><span>Noise gate</span><output id="gateOut"></output></div>
+        <canvas id="gate" class="gate" tabindex="0" role="slider" aria-label="Noise gate: sound under this is ignored" aria-orientation="vertical" aria-valuemin="-60" aria-valuemax="-4"></canvas>
+        <div class="row"><span id="heard" class="heard">○ ignored</span><button id="autoGate" class="btn">Set it for me</button></div>
+      </div>
+      <button class="fold" id="f-model" aria-expanded="false" aria-controls="b-model"><span>Speech model</span><span class="sum" id="s-model"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button>
+      <div class="fold-body" id="b-model" role="group" aria-labelledby="f-model" hidden>
+    <label class="model"><input type="radio" name="engine" value="unified">
+      <span><b>Parakeet Unified</b><small>Fastest and most accurate: writes while you talk. English only.</small><em data-engine="unified"></em></span>
+    </label>
+    <label class="model"><input type="radio" name="engine" value="parakeet">
+      <span><b>Parakeet v3</b><small>25 languages. Long messages take longer.</small><em data-engine="parakeet"></em></span>
+    </label>
+    <label class="model"><input type="radio" name="engine" value="moonshine">
+      <span><b>Moonshine Base</b><small>Small download. English only.</small><em data-engine="moonshine"></em></span>
+    </label>
+    <button id="download" class="btn ghost wide"></button>
+    <div class="dl" id="modelDl" hidden role="progressbar" aria-label="Downloading the speech model" aria-valuemin="0" aria-valuemax="100">
+      <canvas class="line" aria-hidden="true"></canvas>
+      <div class="dl-text"><span class="dl-label"></span><span class="dl-num"></span></div>
+    </div>
+      </div>
+      <button class="fold only-hf" id="f-listen" aria-expanded="false" aria-controls="b-listen"><span>When to listen</span><span class="sum" id="s-listen"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button>
+      <div class="fold-body only-hf" id="b-listen" role="group" aria-labelledby="f-listen" hidden>
+        <label class="check"><input type="checkbox" id="useStart"><span>Wait for a start phrase</span></label>
+        <div class="under" id="startSet">
+          <input id="startPhrase" type="text" spellcheck="false" aria-label="Start phrases, separated by commas" placeholder="hey savi, okay savi">
+          <div class="row"><label for="stay">Stay awake after sending</label><output id="stayOut" for="stay"></output></div>
+          <input type="range" id="stay" min="0" max="30" step="1">
+        </div>
+      </div>
+      <button class="fold only-hf" id="f-send" aria-expanded="false" aria-controls="b-send"><span>When to send</span><span class="sum" id="s-send"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button>
+      <div class="fold-body only-hf" id="b-send" role="group" aria-labelledby="f-send" hidden>
+      <div class="ending" role="radiogroup" aria-label="When to send">
+        <label><input type="radio" name="ending" value="pause"><span>After a pause</span></label>
+        <div class="under wait" id="pauseSet">
+          <div class="row"><label for="pause">Send after</label><output id="pauseOut" for="pause"></output></div>
+          <input type="range" id="pause" min="500" max="5000" step="100">
+          <div class="preview"><small>delay preview</small><canvas id="pauseDemo" role="img" aria-label="After you stop talking, it waits this long, then sends"></canvas></div>
+        </div>
+        <label><input type="radio" name="ending" value="smart"><span>Smart turn detection</span></label>
+        <div class="under wait" id="smartPauseSet">
+          <div class="row"><label for="smartPause">If unfinished, send after</label><output id="smartPauseOut" for="smartPause"></output></div>
+          <input type="range" id="smartPause" min="500" max="5000" step="100">
+          <div class="preview"><small>delay preview</small><canvas id="smartPauseDemo" role="img" aria-label="When you sound unfinished, it waits this long, then sends"></canvas></div>
+        </div>
+        <label><input type="radio" name="ending" value="phrase"><span>Only send on phrase<small id="phraseHint">comma separate for multiple phrases</small></span></label>
+        <div class="under phrases">
+          <label>Send phrases <input id="sendPhrase" type="text" spellcheck="false" placeholder="send it, over to you"></label>
+          <label>Cancel phrases <input id="cancelPhrase" type="text" spellcheck="false" placeholder="scratch that, never mind"></label>
+        </div>
+      </div>
+      </div>
+      <button class="fold" id="f-over" aria-expanded="false" aria-controls="b-over"><span>If you talk over Savi</span><span class="sum" id="s-over"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button>
+      <div class="fold-body" id="b-over" role="group" aria-labelledby="f-over" hidden>
+        <div id="backSet">
+          <div class="row"><label for="back">She picks back up after</label><output id="backOut" for="back"></output></div>
+          <input type="range" id="back" min="500" max="10000" step="100">
+          <div class="preview"><small>delay preview</small><canvas id="backDemo" role="img" aria-label="When you stop talking, she waits this long, then carries on"></canvas></div>
+        </div>
+        <label class="field">Starts with one of <input id="leads" type="text" spellcheck="false" placeholder="so, um, uh, yeah"></label>
+        <p class="q" id="afterCutQ">If there's a newer reply by then</p>
+        <div class="seg two" id="afterCut" role="radiogroup" aria-labelledby="afterCutQ">
+          <button data-v="finish" role="radio" title="She finishes the reply you cut off, then reads the new one">Finish previous</button>
+          <button data-v="skip" role="radio" title="Once you've sent a message, she drops the old reply">Skip to current</button>
+        </div>
+      </div>
+    </div>
+    <div class="only-on"><label class="check rate"><input type="checkbox" id="autoRate"><span>Auto-rate “great”<small>when Spawn asks how Savi is doing</small></span></label></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-momentos">
+    <h2><button class="sect" id="h-momentos" aria-expanded="true" aria-controls="sec-momentos"><span>Momentos</span><span class="sum" id="sum-momentos"></span><svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.5 1.8 L10 7 L4.5 12.2"/></svg></button></h2>
+    <div class="sect-body" id="sec-momentos">
+      <label class="check"><input type="checkbox" id="moOn"><span>Capture by voice<small id="moHint">comma separate for multiple phrases</small><small id="moNeeds">needs Talk to Savi turned on</small></span></label>
+      <div id="moSet">
+        <label class="field">Screenshot <input id="moShot" data-k="shot" type="text" spellcheck="false"></label>
+        <div class="pair">
+          <label class="field">Film <input id="moFilm" data-k="film" type="text" spellcheck="false"></label>
+          <label class="field">Stop <input id="moFilmStop" data-k="filmStop" type="text" spellcheck="false" aria-label="Stop filming"></label>
+          <label class="field">Record sound <input id="moSound" data-k="sound" type="text" spellcheck="false"></label>
+          <label class="field">Stop <input id="moSoundStop" data-k="soundStop" type="text" spellcheck="false" aria-label="Stop recording"></label>
+        </div>
+      </div>
+      <p class="q" id="moFromQ">Record sound from</p>
+      <div class="seg four" id="moFrom" role="radiogroup" aria-labelledby="moFromQ">
+        <button data-v="ask" role="radio">Ask me</button><button data-v="mic" role="radio">Mic</button><button data-v="game" role="radio">Game</button><button data-v="both" role="radio">Both</button>
+      </div>
+      <p class="q" id="moAfterQ">Once it's captured</p>
+      <div class="ending" role="radiogroup" aria-labelledby="moAfterQ">
+        <label><input type="radio" name="moAfter" value="wait"><span>Wait for my next message</span></label>
+        <label><input type="radio" name="moAfter" value="now"><span>Send it right away</span></label>
+      </div>
+      <div class="row"><span>Screenshot shortcut</span><button id="moKey" class="keys" title="Change it in Chrome's shortcut settings"></button></div>
+    </div>
+  </section>
+
+  <footer>
+    <span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>9</kbd> stop Savi</span>
+    <span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>8</kbd> mic on/off</span>
+    <span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>7</kbd> music</span>
+    <span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>6</kbd> screenshot</span>
+    <span><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd> mute</span>
+  </footer>
+  </main>
+
+  <main id="transcriptsTab" role="tabpanel" aria-labelledby="tabTranscripts" hidden>
+    <ul id="txList" class="tx-list" aria-label="Everything you've dictated"></ul>
+    <p id="txEmpty" class="empty">Nothing transcribed yet.</p>
+  </main>
+
+  <main id="momentosTab" role="tabpanel" aria-labelledby="tabMomentos" hidden>
+    <section id="moNow" hidden>
+      <div class="mo-big" id="moBig"></div>
+      <div class="row mo-title"><span id="moTitle"></span><small id="moMeta"></small></div>
+      <div class="mo-acts"><button id="moSend" class="btn main">Send to Savi</button><button id="moSave" class="btn">Save</button><button id="moStar" class="btn" aria-pressed="false">☆ Keep</button><button id="moDel" class="btn del">Delete</button></div>
+    </section>
+    <ul id="moGrid" class="mo-grid" aria-label="Everything you've captured"></ul>
+    <button id="moMore" class="btn ghost wide" hidden></button>
+    <p id="moEmpty" class="empty">Nothing captured yet.<br>Say “<span id="moSay">grab this</span>” or press <span id="moEmptyKey">Ctrl Shift 6</span>.</p>
+    <section class="mo-store">
+      <div class="row"><span id="moUsed"></span><select id="moKeep" aria-label="How much to keep"><option value="500">keep 500 MB</option><option value="2048">keep 2 GB</option><option value="10240">keep 10 GB</option><option value="0">keep everything</option></select></div>
+      <div class="mo-bar" aria-hidden="true"><i id="moBar"></i></div>
+      <p class="hint" id="moKeepNote"></p>
+      <label class="check"><input type="checkbox" id="moCopy"><span>Also save to Downloads/fs_fs_fs</span></label>
+    </section>
+  </main>
+
+  <div class="player" role="region" aria-label="Focus music">
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer-head"><h2>Your tracks</h2><span id="trackCount"></span></div>
+      <ul id="tracks" class="tracks"></ul>
+      <button id="restore" class="link" hidden>Bring back the included tracks</button>
+      <button id="addTracks" class="btn ghost wide">+ Add tracks</button>
+      <label class="vol">Volume <input type="range" id="vol" min="0" max="100" step="1"></label>
+      <label class="check"><input type="checkbox" id="dim"><span>Dim while talking</span></label>
+    </div>
+    <div class="bar">
+      <canvas id="musicLine" aria-hidden="true"></canvas>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in track">
+      <button id="play" class="play" aria-label="Play">
+        <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1 L11 6 L3 11 Z"/></svg>
+        <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>
+      </button>
+      <button id="now" class="now" aria-expanded="false" aria-controls="drawer">
+        <span class="now-name"><span id="nowName">Focus music</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 7 L5 3.5 L8.5 7"/></svg></span>
+        <span id="nowStatus" class="now-status"></span>
+      </button>
+      <button id="loop" class="btn next loop" aria-pressed="false" aria-label="Loop this track"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 V6 a2 2 0 0 1 2-2 H13"/><path d="M10.5 1.2 L13.4 4 L10.5 6.8"/><path d="M14 8.5 V10 a2 2 0 0 1-2 2 H3"/><path d="M5.5 9.2 L2.6 12 L5.5 14.8"/></svg></button>
+      <button id="next" class="btn next" aria-label="Next track"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1 L7 6 L1 11 Z"/><rect x="8" y="1" width="2" height="10"/></svg></button>
+    </div>
+  </div>
+
+  <script src="voices.js"></script>
+  <script src="momentos-db.js"></script>
+  <script src="pause-demo.js"></script>
+  <script src="chrome-line.js"></script>
+  <script src="mic-gate.js"></script>
+  <script src="popup-mic.js"></script>
+  <script src="popup-game.js"></script>
+  <script src="popup-momentos.js"></script>
+  <script src="popup.js"></script> <!-- after those three: it tells them your settings as soon as it has them -->
+  <script src="popup-music.js"></script>
+</body>
+</html>

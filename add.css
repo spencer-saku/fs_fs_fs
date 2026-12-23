@@ -1,0 +1,17 @@
+/* The small "Add a voice" and "Add tracks" windows. */
+body { width: auto; height: 100vh; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+h1 { display: flex; align-items: center; gap: 8px; }
+h1 img { width: 24px; height: 24px; }
+.drop { flex: 1; display: grid; place-items: center; text-align: center; border: 1px dashed var(--rule); color: var(--ink2);
+  cursor: pointer; padding: 12px; min-height: 110px; }
+.drop:hover, .drop.over { border-color: var(--savi); color: var(--ink); background: #161c30; }
+.drop b { color: var(--savi); font-weight: normal; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+li { display: flex; gap: 8px; padding: 5px 8px; border: 1px solid var(--rule); background: var(--panel); }
+li span:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li.busy span:last-child { color: var(--ink2); }
+li.ok span:last-child { color: var(--mic); }
+li.err span:last-child { color: var(--err); }
+ul:empty { display: none; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:focus-within { border-color: var(--savi); }

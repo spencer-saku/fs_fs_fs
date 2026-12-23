@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add tracks · fs_fs_fs</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="add.css">
+</head>
+<body>
+  <h1><img src="icons/icon128.png" alt="">Add your own tracks</h1>
+  <label class="drop" id="drop">
+    <span><b>Choose audio files</b><br>or drop them here<br><small>mp3, ogg, wav, flac, m4a</small></span>
+    <input type="file" id="file" accept="audio/*,.mp3,.ogg,.oga,.opus,.wav,.flac,.m4a,.aac" multiple>
+  </label>
+  <ul id="list" aria-live="polite"></ul>
+  <script type="module" src="add-music.js"></script>
+</body>
+</html>

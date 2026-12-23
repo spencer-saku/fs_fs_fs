@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a voice · fs_fs_fs</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="add.css">
+</head>
+<body>
+  <h1><img src="icons/icon128.png" alt="">Add a voice file</h1>
+  <label class="drop" id="drop">
+    <span><b>Choose .safetensors files</b><br>or drop them here</span>
+    <input type="file" id="file" accept=".safetensors" multiple>
+  </label>
+  <ul id="list" aria-live="polite"></ul>
+  <script src="voices.js"></script>
+  <script src="add-voice.js"></script>
+</body>
+</html>

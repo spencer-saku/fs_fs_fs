@@ -1,0 +1,112 @@
+{
+  "manifest_version": 3,
+  "name": "fs_fs_fs",
+  "version": "1.9.0",
+  "description": "Flow state, for Spawn, from Spencer: hear Savi, talk to her, show her things, and play focus music. All on your device.",
+  "permissions": [
+    "offscreen",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "activeTab",
+    "tabCapture",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://*.huggingface.co/*",
+    "https://*.hf.co/*"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://spawn.co/*",
+        "https://www.spawn.co/*"
+      ],
+      "js": [
+        "voices.js",
+        "chrome-ring.js",
+        "momentos-tab.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://spawn.co/*",
+        "https://www.spawn.co/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://spawn.co/*",
+        "https://*.spawn.co/*"
+      ],
+      "js": [
+        "ptt.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "hush": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+9"
+      },
+      "description": "Stop Savi talking",
+      "global": true
+    },
+    "mic": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+8"
+      },
+      "description": "Turn dictation on or off",
+      "global": true
+    },
+    "music": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+7"
+      },
+      "description": "Play or pause the focus music",
+      "global": true
+    },
+    "grab": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+6"
+      },
+      "description": "Screenshot your game (or stop filming)"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "fs_fs_fs",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArkAPlrR9FQYlxOJkUO50KhvgF+hSNiCn4+9+CgyMHFoA1QpRrJBL3eTUR18/x1czMXZtAyPEGlnBmbNhtJMgddubVrLKX6Gkqbn4RLJXhwwYVNF1OEmF535hNHCGFw8SP0+UJfrKCE+lKDDv7yTxIG9BxdVph1foD9n1Wenl9yEREIwD8+o3UHInAd5gbl3+brNK4jHopzue3telHIeuVw7pIJBMup8u/2A+hkT/z3EaCwzalgt9vQj1ULv0C8+3g5c6DIyvbRvFWgD6q8iG3gtsp5Cxv0MyyqOn/oet9johqzNKi4CCokKgF53IdZhKQRMky9P5SBv0C/evNRl4FQIDAQAB"
+}
